@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Formulario Estudiante</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f4f6f8;
+            color: #222;
+        }
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #065A82;
+            margin-bottom: 1.5rem;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #065A82;
+            box-shadow: 0 0 0 3px rgba(6, 90, 130, 0.15);
+        }
+        input.is-invalid {
+            border-color: #C62828;
+        }
+        .error {
+            color: #C62828;
+            font-size: 0.85rem;
+            margin-top: 4px;
+            display: block;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-save   { background: #065A82; color: white; }
+        .btn-cancel { background: #808080; color: white; margin-left: 8px; }
+        .btn-save:hover   { background: #054a6b; }
+        .btn-cancel:hover { background: #666; }
+        .actions {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 th:text="${titulo}">Nuevo Estudiante</h1>
+
+        <div class="card">
+            <form th:action="@{/estudiantes/guardar}"
+                  th:object="${estudiante}"
+                  method="post"
+                  novalidate>
+
+                <!-- ID oculto para distinguir crear de actualizar -->
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text"
+                           id="nombre"
+                           th:field="*{nombre}"
+                           th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''"
+                           placeholder="Ej: Gustavo">
+                    <span class="error"
+                          th:if="${#fields.hasErrors('nombre')}"
+                          th:errors="*{nombre}">error</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="apellido">Apellido</label>
+                    <input type="text"
+                           id="apellido"
+                           th:field="*{apellido}"
+                           th:classappend="${#fields.hasErrors('apellido')} ? 'is-invalid' : ''"
+                           placeholder="Ej: Ordonez Aguilar">
+                    <span class="error"
+                          th:if="${#fields.hasErrors('apellido')}"
+                          th:errors="*{apellido}">error</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo electronico</label>
+                    <input type="email"
+                           id="correo"
+                           th:field="*{correo}"
+                           th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid' : ''"
+                           placeholder="Ej: gustavo@udes.edu.co">
+                    <span class="error"
+                          th:if="${#fields.hasErrors('correo')}"
+                          th:errors="*{correo}">error</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="carrera">Carrera</label>
+                    <input type="text"
+                           id="carrera"
+                           th:field="*{carrera}"
+                           th:classappend="${#fields.hasErrors('carrera')} ? 'is-invalid' : ''"
+                           placeholder="Ej: Ingenieria de Sistemas">
+                    <span class="error"
+                          th:if="${#fields.hasErrors('carrera')}"
+                          th:errors="*{carrera}">error</span>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-save">Guardar</button>
+                    <a th:href="@{/estudiantes}" class="btn btn-cancel">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

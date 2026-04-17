@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Formulario Curso</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            margin: 0; padding: 0;
+            background: #f4f6f8; color: #222;
+        }
+        nav { background: #065A82; padding: 0.75rem 2rem; color: white; }
+        nav a { color: white; text-decoration: none; margin-right: 1.5rem; font-weight: 500; }
+        nav a.active { border-bottom: 2px solid white; padding-bottom: 4px; }
+        .container { max-width: 640px; margin: 2rem auto; padding: 0 2rem; }
+        h1 { color: #065A82; margin-bottom: 1.5rem; }
+        .card {
+            background: white; padding: 2rem; border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+        input {
+            width: 100%; padding: 10px 12px; border: 1px solid #ccc;
+            border-radius: 6px; font-size: 1rem;
+        }
+        input:focus {
+            outline: none; border-color: #065A82;
+            box-shadow: 0 0 0 3px rgba(6,90,130,0.15);
+        }
+        input.is-invalid { border-color: #C62828; }
+        .error { color: #C62828; font-size: 0.85rem; margin-top: 4px; display: block; }
+        .btn {
+            padding: 10px 20px; border-radius: 6px; font-size: 0.95rem;
+            cursor: pointer; border: none; font-weight: 500;
+            display: inline-block; text-decoration: none;
+        }
+        .btn-save   { background: #065A82; color: white; }
+        .btn-cancel { background: #808080; color: white; margin-left: 8px; }
+        .actions {
+            margin-top: 1.5rem; padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a th:href="@{/estudiantes}">Estudiantes</a>
+        <a th:href="@{/cursos}" class="active">Cursos</a>
+    </nav>
+
+    <div class="container">
+        <h1 th:text="${titulo}">Nuevo Curso</h1>
+        <div class="card">
+            <form th:action="@{/cursos/guardar}" th:object="${curso}" method="post" novalidate>
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label for="nombre">Nombre del curso</label>
+                    <input type="text" id="nombre" th:field="*{nombre}"
+                           th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid' : ''"
+                           placeholder="Ej: Programacion Web">
+                    <span class="error" th:if="${#fields.hasErrors('nombre')}"
+                          th:errors="*{nombre}">error</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="creditos">Creditos</label>
+                    <input type="number" id="creditos" th:field="*{creditos}"
+                           min="0" max="20"
+                           th:classappend="${#fields.hasErrors('creditos')} ? 'is-invalid' : ''"
+                           placeholder="Ej: 3">
+                    <span class="error" th:if="${#fields.hasErrors('creditos')}"
+                          th:errors="*{creditos}">error</span>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-save">Guardar</button>
+                    <a th:href="@{/cursos}" class="btn btn-cancel">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar eliminacion</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f4f6f8;
+            color: #222;
+        }
+        .container {
+            max-width: 560px;
+            margin: 3rem auto 0;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        .card-header {
+            background: #FDECEA;
+            padding: 1.5rem 2rem;
+            border-left: 4px solid #C62828;
+        }
+        .card-header h1 {
+            margin: 0;
+            color: #C62828;
+            font-size: 1.3rem;
+        }
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+        .info-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label {
+            width: 140px;
+            color: #666;
+            font-weight: 500;
+        }
+        .info-value { color: #222; }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin: 1.25rem 0;
+            font-size: 0.9rem;
+        }
+        .actions {
+            padding: 1rem 2rem;
+            background: #fafafa;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            font-weight: 500;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-del    { background: #C62828; color: white; }
+        .btn-cancel { background: #808080; color: white; }
+        .btn-del:hover    { background: #a01f1f; }
+        .btn-cancel:hover { background: #666; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>Confirmar eliminacion</h1>
+            </div>
+            <div class="card-body">
+                <p>Estas a punto de eliminar al siguiente estudiante:</p>
+                <div class="info-row">
+                    <span class="info-label">ID:</span>
+                    <span class="info-value" th:text="${estudiante.id}">1</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nombre:</span>
+                    <span class="info-value"
+                          th:text="${estudiante.nombre + ' ' + estudiante.apellido}">Nombre Apellido</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Correo:</span>
+                    <span class="info-value" th:text="${estudiante.correo}">correo@ejemplo.com</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Carrera:</span>
+                    <span class="info-value" th:text="${estudiante.carrera}">Carrera</span>
+                </div>
+
+                <div class="warning">
+                    ⚠️ Esta accion no se puede deshacer. El registro sera eliminado permanentemente de la base de datos.
+                </div>
+            </div>
+            <div class="actions">
+                <a th:href="@{/estudiantes}" class="btn btn-cancel">Cancelar</a>
+                <form th:action="@{/estudiantes/eliminar/{id}(id=${estudiante.id})}"
+                      method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-del">Si, eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
